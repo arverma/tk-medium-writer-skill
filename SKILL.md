@@ -41,7 +41,7 @@ Type `/` for the block menu: Heading 1/2/3, Kicker, Bullet List, Numbered List, 
 1. Open https://tk.xyz and click the pencil icon. Type the title first, with `# ` in front.
 2. Subtitle: one plain line right under the title. It appears as preview text in the notes list, so write it as a one-sentence summary.
 3. Type the intro, then the cover image (see Thumbnail), then the sections.
-4. Use one Heading 2 per section and keep paragraphs short. Use callouts (`> `) for caveats and warnings, dividers between big parts, and code blocks for configs, logs and SQL.
+4. Use one Heading 2 per section and keep paragraphs short. Use callouts (`> `) for caveats and warnings, dividers between big parts, and code blocks for configs, logs and SQL. Use tables for comparisons, timelines and lookups (see Tables and scannable layout).
 5. Add a diagram wherever a reader would otherwise need a paragraph to picture the flow (see Diagrams). Put a source line under each one, such as "Source: Author Name".
 6. Close in the user's voice.
 7. Verify with get_page_text and a screenshot of each section. Fix anything that was dropped.
@@ -56,6 +56,7 @@ The editor re-renders while you type, and long strings can drop characters.
 - Avoid Escape in the editor, and avoid chains of cmd+Z. They can wipe the content. If that happens, one cmd+shift+Z restores it.
 - Code blocks: open with three backticks and Enter, then pick the language from the dropdown. Auto-detect often misses YAML. Leave the block with the arrow keys.
 - Slash commands: type the command, check that the menu appeared, then press Enter. If "/mermaid" stays as literal text, delete it and retry.
+- Tables: move between cells with ArrowRight, not Tab. See Tables and scannable layout.
 
 ## Diagrams (Mermaid)
 
@@ -64,6 +65,39 @@ The editor re-renders while you type, and long strings can drop characters.
 - Keep labels short. Avoid cylinder shapes like `[( )]` and special characters in labels. Prefer `flowchart TD`, `flowchart LR`, `gantt` and `sequenceDiagram`.
 - An error like "Expecting PIPE" means a line was truncated. Repair that line, not the whole diagram.
 - Good picks: a failure flow, a timeline of overlapping timeouts, and a recovery runbook with a decision diamond.
+
+## Tables and scannable layout
+
+Never fake a table with a code block of aligned plain text. It does not wrap, it scrolls sideways, and it is hard to scan. Use a real table.
+
+Building a table:
+
+1. Click the end of the intro paragraph, press Enter, type `/table` and check that the menu appeared. Then press Enter. This gives a 3x3 table.
+2. Delete the third column with the table toolbar if you only need two. Use "add row below" in the toolbar to reach the row count you need.
+3. Click the first cell, then type. Move between cells with ArrowRight. Tab does not move between cells. If focus is lost after typing, click the next cell.
+4. Resize columns by dragging the divider. Keep the short label column narrow and give the width to the long text column.
+5. Delete the old code block with its trash icon, but only after the new table is verified.
+
+Table quirks:
+
+- Typing `--` turns into an em dash. For flags like `--soft-deleted`, type one hyphen, then the next, and backspace the dash if it converted. Check the text afterwards.
+- A backtick typed in a cell can leave junk text. Backspace it and retype, or skip inline code in cells.
+- Insert a table only from an empty paragraph under the heading. Inserting while the cursor is inside another table nests the new table in a cell. If that happens, delete it with the toolbar trash icon and insert again.
+- If `/table` stays as literal text, delete it and retry from a clean empty paragraph. Inserting into a paragraph that merged with the next one can split a heading. Merge it back with Backspace and do not chain cmd+Z.
+- Check for a stray empty paragraph after the table. Click into the next paragraph, press Home, then Backspace.
+- Keep tables to 2 or 3 columns, with short cells, one fact per row and a header row first.
+
+Which layout to use:
+
+- Comparisons such as before and after, or healthy and broken: a table with Metric, A and B columns.
+- Timelines: a two-column table with Time and What Happened.
+- Error-to-fix lookups and cheat sheets: a table with What Failed and What To Check First.
+- Steps that happen in order: a numbered list, not a table.
+
+Tightening an existing draft:
+
+- You may trim and tighten, but keep every fact, number, command and caveat. Compare against the original text before and after.
+- End with one short closing paragraph, not a long recap.
 
 ## Thumbnail
 
@@ -89,6 +123,8 @@ digraph G{rankdir=LR;bgcolor=white;ratio=0.604;pad=0.4;nodesep=0.7;ranksep=0.4;n
 - The cover is informative, not just text.
 - Every diagram renders and has a source line.
 - Code blocks have the right language. No stray "- " in bullets and no literal "/command" text.
+- No tables faked with code blocks. Every table has a header row, 2 or 3 columns and no stray empty paragraph after it.
+- Re-read the final text with get_page_text and check that no facts were lost or changed in any cleanup.
 - No unresolved @TK prompts.
 - The word count fits what the voice guide expects.
 - Nothing was shared or exported without a request.
